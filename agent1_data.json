@@ -1,13 +1,13 @@
 {
   "agent": 1,
   "name": "Data Collector",
-  "timestamp": "2026-12-03T15:23:26.439960+00:00Z",
-  "price": 27465.75,
-  "volume": 298660,
+  "timestamp": "2026-12-04T08:45:34.408581+00:00Z",
+  "price": 27074.5,
+  "volume": 294056,
   "yahoo": {
     "NDX": {
-      "price": 27426.15,
-      "change_pct": 0.21,
+      "price": 27610.99,
+      "change_pct": 0.89,
       "stale": false
     },
     "VXN": {
@@ -16,13 +16,13 @@
       "stale": false
     },
     "NQ_futures": {
-      "price": 27465.75,
-      "change_pct": 0.19,
+      "price": 27074.5,
+      "change_pct": -2.1,
       "stale": false
     },
     "DXY": {
-      "price": 105.02,
-      "change_pct": 0.18,
+      "price": 105.12,
+      "change_pct": 0.08,
       "stale": false
     }
   },
@@ -32,6 +32,6 @@
   },
   "cftc_cot": {},
   "cme": {
-    "NQ1_OI": 298660
+    "NQ1_OI": 294056
   }
 }
