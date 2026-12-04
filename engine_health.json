@@ -1,10 +1,10 @@
 {
   "cycle": 1,
-  "timestamp": "2026-12-04T08:45:40.995173+00:00Z",
-  "last_update_human": "2026-12-04 08:45:40 UTC",
+  "timestamp": "2026-12-04T21:16:37.771819+00:00Z",
+  "last_update_human": "2026-12-04 21:16:37 UTC",
   "next_update_in_min": 15,
   "engine_state": "DEGRADED",
-  "total_time_sec": 8.8,
+  "total_time_sec": 9.0,
   "agents_ok": 23,
   "agents_failed": 1,
   "details": {
@@ -22,23 +22,23 @@
     },
     "Agent 1 · Data Collector": {
       "status": "✅ OK",
-      "time": 2.4
+      "time": 2.5
     },
     "Agent 9 · Silver Bullet": {
       "status": "✅ OK",
-      "time": 0.1
-    },
-    "Agent 7 · Probability Analyst": {
-      "status": "✅ OK",
-      "time": 0.1
+      "time": 0.0
     },
     "Agent 8 · Morgan Psychologist": {
       "status": "✅ OK",
-      "time": 0.1
+      "time": 0.0
+    },
+    "Agent 7 · Probability Analyst": {
+      "status": "✅ OK",
+      "time": 0.0
     },
     "Agent 6 · SMC Detective": {
       "status": "✅ OK",
-      "time": 0.1
+      "time": 0.0
     },
     "Source · Polygon Sessions": {
       "status": "❌ ERROR",
@@ -47,15 +47,15 @@
     },
     "Agent · Daily Trade Plan": {
       "status": "✅ OK",
-      "time": 0.2
+      "time": 0.0
     },
     "Researcher · Trade Simulator": {
       "status": "✅ OK",
-      "time": 0.2
+      "time": 0.0
     },
     "Source · News Live": {
       "status": "✅ OK",
-      "time": 1.0
+      "time": 0.7
     },
     "Source · Reddit Sentiment": {
       "status": "✅ OK",
@@ -69,25 +69,25 @@
       "status": "✅ OK",
       "time": 0.0
     },
-    "Agent 15 · Journal Writer": {
-      "status": "✅ OK",
-      "time": 0.0
-    },
     "Agent 4 · Bias Engine": {
       "status": "✅ OK",
       "time": 0.0
     },
-    "Agent 12 · Backtest Engine": {
+    "Agent 15 · Journal Writer": {
       "status": "✅ OK",
       "time": 0.4
     },
-    "Agent 16 · Outcome Tracker": {
+    "Agent 12 · Backtest Engine": {
       "status": "✅ OK",
-      "time": 1.7
+      "time": 0.7
     },
     "Agent 10 · Learning Engine": {
       "status": "✅ OK",
-      "time": 2.1
+      "time": 2.3
+    },
+    "Agent 16 · Outcome Tracker": {
+      "status": "✅ OK",
+      "time": 2.2
     },
     "Agent 11 · Strategy Crafter": {
       "status": "✅ OK",
