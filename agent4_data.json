@@ -1,13 +1,13 @@
 {
   "agent": 4,
-  "timestamp": "2026-12-04T21:16:35.533056Z",
+  "timestamp": "2026-12-05T02:57:47.808325Z",
   "verdict": "🟡 NEUTRAL-BEARISH (47/100) — Ligera inclinación bajista — preferir coberturas.",
   "global_score": 47,
   "global_label": "NEUTRAL-BEARISH",
   "icon": "🟡",
   "layers": {
     "positioning": 50,
-    "macro": 50.55,
+    "macro": 50.7,
     "liquidity": 49.0,
     "timing": 44.0,
     "algorithmic": 20.0,
