@@ -1,29 +1,29 @@
 {
   "agent": 15,
   "name": "Journal Writer",
-  "generated_at": "2026-12-08T02:41:56.982288+00:00Z",
+  "generated_at": "2026-12-08T23:51:07.987762+00:00Z",
   "entries": [
     {
       "date": "2026-12-08",
       "display_date": "December 8, 2026",
       "weekday": "Tuesday",
-      "generated_at": "2026-12-08T02:41:56.981942+00:00Z",
-      "nq_price": 26637.75,
-      "nq_change_pct": 0.0,
-      "bias_score": 47,
-      "bias_label": "NEUTRAL-BEARISH",
+      "generated_at": "2026-12-08T23:51:07.986876+00:00Z",
+      "nq_price": 26594.75,
+      "nq_change_pct": 0.39,
+      "bias_score": 48,
+      "bias_label": "NEUTRAL",
       "cot_signal": "NEUTRAL-BAJISTA",
       "cot_net": 36037,
       "vxn": 30.04,
       "session_tag": "Asia / Off-Hours",
       "tag_color": "#64748b",
       "key_observations": [
-        "NQ futures cotizando en 26,637 (▲ 0.00% en el día).",
+        "NQ futures cotizando en 26,594 (▲ 0.39% en el día).",
         "COT: posición neta de large non-commercials = +36,037. Señal: NEUTRAL-BAJISTA.",
-        "Motor de Bias: NEUTRAL-BEARISH (47/100).",
+        "Motor de Bias: NEUTRAL (48/100).",
         "Volatilidad VXN: 30.04 (▲ 1.50)."
       ],
-      "summary": "El día cerró con NQ en 26,637. El bias del motor es levemente bajista, alineado con una señal COT neutral-bajista. NQ futures cotizando en 26,637 (▲ 0.00% en el día)."
+      "summary": "El día cerró con NQ en 26,594. El bias del motor es neutral, alineado con una señal COT neutral-bajista. NQ futures cotizando en 26,594 (▲ 0.39% en el día)."
     },
     {
       "date": "2026-12-05",

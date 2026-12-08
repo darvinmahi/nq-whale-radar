@@ -1,5 +1,5 @@
 {
-  "total_sessions": 34,
+  "total_sessions": 35,
   "sessions": [
     {
       "date": "2026-03-31",
@@ -510,13 +510,28 @@
       "vah": 27042.25,
       "val": 26492.25,
       "chart_url": "martes_chart_20261124.html"
+    },
+    {
+      "date": "2026-12-08",
+      "day": "Martes",
+      "direction": "BULLISH",
+      "ny_open": 26573.0,
+      "ny_close": 26707.75,
+      "ny_high": 26821.5,
+      "ny_low": 26482.0,
+      "ny_range": 339.5,
+      "ny_move": 134.75,
+      "poc": 26649.25,
+      "vah": 26736.75,
+      "val": 26586.75,
+      "chart_url": "martes_chart_20261208.html"
     }
   ],
   "directions": {
-    "BULLISH": 16,
+    "BULLISH": 17,
     "BEARISH": 18,
     "NEUTRAL": 0
   },
-  "total_tuesdays": 34,
-  "updated_at": "2026-11-24T17:50:38 ET"
+  "total_tuesdays": 35,
+  "updated_at": "2026-12-08T18:51:11 ET"
 }
