@@ -1,5 +1,5 @@
 {
-  "total_sessions": 32,
+  "total_sessions": 33,
   "sessions": [
     {
       "date": "2026-04-13",
@@ -480,13 +480,28 @@
       "vah": 27082.75,
       "val": 26932.75,
       "chart_url": "lunes_chart_20261130.html"
+    },
+    {
+      "date": "2026-12-07",
+      "day": "Lunes",
+      "direction": "BEARISH",
+      "ny_open": 26599.0,
+      "ny_close": 26480.5,
+      "ny_high": 26679.0,
+      "ny_low": 26373.5,
+      "ny_range": 305.5,
+      "ny_move": -118.5,
+      "poc": 26818.25,
+      "vah": 26905.75,
+      "val": 26680.75,
+      "chart_url": "lunes_chart_20261207.html"
     }
   ],
   "directions": {
     "BULLISH": 15,
-    "BEARISH": 17,
+    "BEARISH": 18,
     "NEUTRAL": 0
   },
-  "total_mondays": 32,
-  "updated_at": "2026-11-30T22:22:02 ET"
+  "total_mondays": 33,
+  "updated_at": "2026-12-07T21:41:59 ET"
 }
