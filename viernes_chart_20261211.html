@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="120">
+  <title>NQ — Viernes 2026-12-11 | LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg:#04020c; --card:#0c0a1e; --border:#1e1a3a;
+      --purple:#7c3aed; --cyan:#06b6d4; --green:#10b981;
+      --red:#ef4444; --amber:#f59e0b; --gray:#64748b;
+      --text:#e2e8f0; --muted:#94a3b8;
+      --bull:#10b981; --bear:#ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+    .mono{font-family:'JetBrains Mono',monospace}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+
+    .top-bar{background:linear-gradient(135deg,#0c0a1e,#110d2a);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .logo-badge{background:linear-gradient(135deg,var(--purple),#4f46e5);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:1px;}
+    .back-btn{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#a78bfa;font-size:13px;font-weight:600;padding:7px 16px;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;}
+    .back-btn:hover{background:rgba(124,58,237,.28)}
+
+    .page{max-width:1500px;margin:0 auto;padding:20px 18px}
+
+    .date-header{background:linear-gradient(135deg,#0c0a1e,#130f2a);border:1px solid var(--border);border-radius:16px;padding:18px 24px;position:relative;overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .date-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#f59e0b,var(--green),var(--cyan),var(--purple));}
+
+    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
+    .stat-card{background:linear-gradient(135deg,#0c0a1e,#130f2a);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;transition:border-color .2s;}
+    .stat-card:hover{border-color:rgba(124,58,237,.4);}
+    .stat-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+    .stat-value{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700}
+    .c-green{color:var(--green)} .c-red{color:var(--red)} .c-cyan{color:var(--cyan)}
+    .c-amber{color:var(--amber)} .c-purple{color:#a78bfa} .c-gray{color:var(--muted)}
+    .c-bull{color:var(--bull)} .c-bear{color:var(--bear)}
+
+    .setup-box{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(124,58,237,.08));border:1px solid rgba(245,158,11,.3);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+    .setup-title{font-size:11px;font-weight:700;color:#fcd34d;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+    .setup-text{font-size:13px;color:var(--muted);line-height:1.7}
+
+    .chart-section-label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;padding-left:4px;}
+    .chart-section-label::before{content:'';display:block;width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--purple),var(--cyan));}
+
+    .chart-frame{background:linear-gradient(135deg,#09071a,#0e0b24);border:2px solid transparent;border-radius:20px;padding:3px;position:relative;margin-bottom:20px;box-shadow:0 0 0 1px rgba(124,58,237,0.35),0 20px 60px rgba(0,0,0,0.7);}
+    .chart-wrap{background:linear-gradient(180deg,#0c0a1e,#08061a);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;}
+    .chart-top{padding:14px 20px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#0c0a1e,#110d2a);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .chart-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+    .leg-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .leg-i{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+    .leg-dash{width:18px;height:0;border-top:2px dashed}
+    #chart{width:100%;height:680px}
+    .foot{text-align:center;padding:20px;color:var(--muted);font-size:11px}
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="logo-badge">NQ RADAR</div>
+    <span style="color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace">2026-12-11 · VIERNES · 5 MIN</span>
+    <div style="background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px">✅ DATOS REALES NQ=F</div>
+  </div>
+  <a href="index.html" class="back-btn">← Panel Principal</a>
+</div>
+
+<div class="page">
+
+  <div class="date-header">
+    <div>
+      <div style="font-size:20px;font-weight:900;margin-bottom:4px">📅 Viernes 11 de Diciembre 2026 — Sesión NQ Futures</div>
+      <div style="color:var(--muted);font-size:12px">🌏 Asia (6PM ET Jueves) → 🇬🇧 London 2AM → 🗽 NY Open 9:30AM → 🏁 Cierre 4PM ET</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      
+<div style="display:flex;align-items:center;gap:8px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);padding:6px 14px;border-radius:20px">
+  <span style="width:8px;height:8px;background:#ef4444;border-radius:50%;animation:pulse 1.2s ease-in-out infinite"></span>
+  <span style="color:#fca5a5;font-size:12px;font-weight:700">LIVE · 01:16 ET</span>
+</div>
+
+      <span style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#f59e0b;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700">→ NEUTRAL</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-label">Day High</div><div class="stat-value c-cyan">26,012.25</div></div>
+    <div class="stat-card"><div class="stat-label">Day Low</div><div class="stat-value c-bear">25,724.75</div></div>
+    <div class="stat-card"><div class="stat-label">POC Pre-NY</div><div class="stat-value c-purple">25,812.25</div></div>
+    <div class="stat-card"><div class="stat-label">VAH</div><div class="stat-value c-cyan">25,899.75</div></div>
+    <div class="stat-card"><div class="stat-label">VAL</div><div class="stat-value c-green">25,749.75</div></div>
+    <div class="stat-card"><div class="stat-label">NY Open</div><div class="stat-value c-amber">25,798.00</div></div>
+    <div class="stat-card"><div class="stat-label">NY Low</div><div class="stat-value c-bear">0.00</div></div>
+    <div class="stat-card"><div class="stat-label">NY High</div><div class="stat-value c-bull">0.00</div></div>
+    <div class="stat-card"><div class="stat-label">NY Precio</div><div class="stat-value c-amber">25,798.00</div></div>
+    <div class="stat-card"><div class="stat-label">NY Range</div><div class="stat-value c-amber">0.00</div></div>
+    <div class="stat-card"><div class="stat-label">Move O→C</div><div class="stat-value c-amber">0.00</div></div>
+    <div class="stat-card"><div class="stat-label">Velas</div><div class="stat-value c-gray">75</div></div>
+  </div>
+
+  <div class="setup-box">
+    <div class="setup-title">🎯 Setup del Viernes</div>
+    <div class="setup-text">Viernes: Profit taking + rollover. Range compresión.</div>
+  </div>
+
+  <div class="chart-section-label">📊 Chart — 5 Min · Viernes 2026-12-11 (EN VIVO · auto-refresh 2min)</div>
+  <div class="chart-frame">
+  <div class="chart-wrap">
+    <div class="chart-top">
+      <span class="chart-title">NQ FUTURES — 5 MIN — 2026-12-11 VIERNES · 75 VELAS (NQ=F via yfinance)</span>
+      <div class="leg-row">
+        <div class="leg-i"><div class="leg-dash" style="border-color:#06b6d4"></div>VAH 25,899.75</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#7c3aed"></div>POC 25,812.25</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#10b981"></div>VAL 25,749.75</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#f59e0b"></div>NY OPEN 25,798.00</div>
+      </div>
+    </div>
+    <div id="chart"></div>
+  </div>
+  </div>
+
+</div>
+
+<div class="foot">NQ Whale Radar © 2026 · 2026-12-11 · Viernes · 75 barras 5min · NQ=F via yfinance · Actualizado: 01:16 ET</div>
+
+<script>
+const POC       = 25812.25;
+const VAH       = 25899.75;
+const VAL       = 25749.75;
+const NY_OPEN_P = 25798.0;
+const ASIA_START_UTC   = 1796943600;
+const LONDON_START_UTC = 1796972400;
+const NY_OPEN_UTC      = 1796999400;
+const NY_CLOSE_UTC     = 1797022800;
+const candles = [{"time":1796943600,"open":25942.0,"high":25999.0,"low":25872.25,"close":25974.75},{"time":1796943900,"open":25974.75,"high":26012.25,"low":25914.5,"close":25981.25},{"time":1796944200,"open":25975.75,"high":26010.5,"low":25975.0,"close":26000.0},{"time":1796944500,"open":26002.25,"high":26011.75,"low":25958.0,"close":25968.25},{"time":1796944800,"open":25965.0,"high":25993.25,"low":25932.75,"close":25943.75},{"time":1796945100,"open":25946.25,"high":25963.75,"low":25909.75,"close":25912.25},{"time":1796945400,"open":25914.5,"high":25920.25,"low":25863.25,"close":25893.0},{"time":1796945700,"open":25892.0,"high":25932.5,"low":25879.75,"close":25921.5},{"time":1796946000,"open":25919.5,"high":25927.0,"low":25878.0,"close":25880.0},{"time":1796946300,"open":25879.75,"high":25894.0,"low":25857.5,"close":25864.75},{"time":1796946600,"open":25869.0,"high":25914.5,"low":25866.75,"close":25872.5},{"time":1796946900,"open":25870.75,"high":25885.5,"low":25821.0,"close":25840.25},{"time":1796947200,"open":25842.25,"high":25876.75,"low":25826.5,"close":25855.0},{"time":1796947500,"open":25851.0,"high":25871.25,"low":25803.0,"close":25829.75},{"time":1796947800,"open":25833.25,"high":25854.5,"low":25821.75,"close":25840.75},{"time":1796948100,"open":25842.75,"high":25878.75,"low":25836.0,"close":25861.5},{"time":1796948400,"open":25862.75,"high":25869.5,"low":25812.75,"close":25816.5},{"time":1796948700,"open":25817.0,"high":25858.5,"low":25792.0,"close":25850.0},{"time":1796949000,"open":25849.25,"high":25854.75,"low":25807.25,"close":25826.25},{"time":1796949300,"open":25826.5,"high":25872.25,"low":25817.5,"close":25866.75},{"time":1796949600,"open":25864.75,"high":25887.75,"low":25849.0,"close":25861.75},{"time":1796949900,"open":25861.0,"high":25896.25,"low":25854.0,"close":25874.75},{"time":1796950200,"open":25874.5,"high":25933.25,"low":25868.25,"close":25917.0},{"time":1796950500,"open":25918.75,"high":25929.25,"low":25893.5,"close":25905.75},{"time":1796950800,"open":25908.0,"high":25926.0,"low":25880.75,"close":25901.5},{"time":1796951100,"open":25895.0,"high":25914.25,"low":25842.25,"close":25855.0},{"time":1796951400,"open":25853.5,"high":25874.25,"low":25841.75,"close":25843.25},{"time":1796951700,"open":25845.25,"high":25856.0,"low":25831.25,"close":25844.75},{"time":1796952000,"open":25845.5,"high":25871.75,"low":25834.75,"close":25842.75},{"time":1796952300,"open":25841.75,"high":25848.0,"low":25813.5,"close":25813.75},{"time":1796952600,"open":25820.0,"high":25855.75,"low":25812.75,"close":25817.75},{"time":1796952900,"open":25815.25,"high":25835.5,"low":25808.75,"close":25818.25},{"time":1796953200,"open":25814.5,"high":25820.25,"low":25767.75,"close":25781.0},{"time":1796953500,"open":25780.0,"high":25786.5,"low":25744.75,"close":25756.0},{"time":1796953800,"open":25753.75,"high":25754.5,"low":25724.75,"close":25746.5},{"time":1796954100,"open":25743.5,"high":25793.25,"low":25743.5,"close":25782.25},{"time":1796954400,"open":25779.75,"high":25829.75,"low":25767.25,"close":25780.75},{"time":1796954700,"open":25783.5,"high":25785.0,"low":25742.25,"close":25752.25},{"time":1796955000,"open":25755.0,"high":25797.5,"low":25754.75,"close":25786.25},{"time":1796955300,"open":25785.5,"high":25810.25,"low":25783.25,"close":25803.0},{"time":1796955600,"open":25805.0,"high":25806.75,"low":25769.0,"close":25775.5},{"time":1796955900,"open":25774.25,"high":25800.0,"low":25774.0,"close":25785.5},{"time":1796956200,"open":25785.0,"high":25790.75,"low":25734.75,"close":25741.0},{"time":1796956500,"open":25741.25,"high":25770.0,"low":25734.75,"close":25766.5},{"time":1796956800,"open":25765.5,"high":25777.0,"low":25747.5,"close":25770.25},{"time":1796957100,"open":25768.0,"high":25791.0,"low":25758.75,"close":25772.0},{"time":1796957400,"open":25771.25,"high":25786.75,"low":25753.5,"close":25783.25},{"time":1796957700,"open":25783.0,"high":25798.75,"low":25765.75,"close":25768.0},{"time":1796958000,"open":25767.5,"high":25782.0,"low":25751.0,"close":25774.0},{"time":1796958300,"open":25772.0,"high":25794.75,"low":25760.0,"close":25781.75},{"time":1796958600,"open":25782.25,"high":25786.75,"low":25767.25,"close":25770.5},{"time":1796958900,"open":25769.5,"high":25790.75,"low":25757.5,"close":25782.5},{"time":1796959200,"open":25781.25,"high":25820.5,"low":25778.0,"close":25811.25},{"time":1796959500,"open":25810.75,"high":25878.25,"low":25808.75,"close":25877.5},{"time":1796959800,"open":25877.5,"high":25898.5,"low":25863.25,"close":25867.0},{"time":1796960100,"open":25867.5,"high":25918.25,"low":25856.0,"close":25875.25},{"time":1796960400,"open":25871.25,"high":25881.75,"low":25832.75,"close":25836.25},{"time":1796960700,"open":25831.5,"high":25848.0,"low":25818.25,"close":25824.75},{"time":1796961000,"open":25826.0,"high":25841.5,"low":25814.5,"close":25829.25},{"time":1796961300,"open":25831.25,"high":25875.0,"low":25827.5,"close":25860.5},{"time":1796961600,"open":25855.75,"high":25869.0,"low":25831.5,"close":25831.5},{"time":1796961900,"open":25835.5,"high":25851.25,"low":25828.75,"close":25850.25},{"time":1796965500,"open":25822.75,"high":25831.25,"low":25818.25,"close":25827.75},{"time":1796965800,"open":25829.5,"high":25841.5,"low":25819.25,"close":25823.75},{"time":1796966100,"open":25822.0,"high":25837.25,"low":25815.75,"close":25831.25},{"time":1796966400,"open":25833.75,"high":25835.75,"low":25807.0,"close":25816.0},{"time":1796966700,"open":25818.0,"high":25832.0,"low":25810.0,"close":25812.0},{"time":1796967000,"open":25810.75,"high":25818.5,"low":25791.75,"close":25807.0},{"time":1796967300,"open":25806.5,"high":25822.0,"low":25797.0,"close":25798.0},{"time":1796967600,"open":25795.75,"high":25809.5,"low":25793.25,"close":25802.25},{"time":1796967900,"open":25803.5,"high":25821.5,"low":25799.75,"close":25806.0},{"time":1796968200,"open":25802.5,"high":25812.25,"low":25792.0,"close":25806.25},{"time":1796968500,"open":25806.5,"high":25815.5,"low":25785.0,"close":25808.25},{"time":1796968800,"open":25804.5,"high":25816.0,"low":25791.75,"close":25798.25},{"time":1796969100,"open":25797.0,"high":25801.5,"low":25790.75,"close":25798.0}];
+
+const chartEl = document.getElementById('chart');
+const chart = LightweightCharts.createChart(chartEl, {
+  width: chartEl.offsetWidth, height: 680,
+  layout: { background: { color: '#08061a' }, textColor: '#64748b', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' },
+  grid: { vertLines: { color: 'rgba(124,58,237,0.06)' }, horzLines: { color: 'rgba(124,58,237,0.06)' } },
+  crosshair: { mode: LightweightCharts.CrosshairMode.Normal, vertLine: { color: 'rgba(6,182,212,0.5)', width: 1, style: 2 }, horzLine: { color: 'rgba(6,182,212,0.5)', width: 1, style: 2 } },
+  rightPriceScale: { borderColor: 'rgba(30,26,58,0.8)', textColor: '#64748b', scaleMargins: { top: 0.05, bottom: 0.05 } },
+  timeScale: {
+    borderColor: 'rgba(30,26,58,0.8)', timeVisible: true, secondsVisible: false,
+    tickMarkFormatter: (t) => {
+      const d = new Date(t*1000), h=((d.getUTCHours()-4+24)%24), m=d.getUTCMinutes();
+      return m===0 ? `${h}:00` : `${h}:${m.toString().padStart(2,'0')}`;
+    },
+  },
+  handleScroll: { mouseWheel:true, pressedMouseMove:true },
+  handleScale:  { mouseWheel:true, pinch:true },
+});
+
+const series = chart.addCandlestickSeries({
+  upColor:'rgba(16,185,129,0.08)', downColor:'rgba(139,92,246,0.08)',
+  borderUpColor:'#10b981', borderDownColor:'#8b5cf6',
+  wickUpColor:'#10b981', wickDownColor:'#8b5cf6',
+  borderVisible:true, wickVisible:true,
+  priceFormat: { type:'price', precision:2, minMove:0.25 },
+});
+series.setData(candles);
+
+// Price lines
+series.createPriceLine({ price:VAH,      color:'rgba(0,255,128,0.6)',   lineWidth:1, lineStyle:2, axisLabelVisible:true, title:`VAH ${VAH.toLocaleString()}` });
+series.createPriceLine({ price:POC,      color:'#00ff80',               lineWidth:2, lineStyle:0, axisLabelVisible:true, title:`POC ${POC.toLocaleString()}` });
+series.createPriceLine({ price:VAL,      color:'rgba(0,255,128,0.6)',   lineWidth:1, lineStyle:2, axisLabelVisible:true, title:`VAL ${VAL.toLocaleString()}` });
+series.createPriceLine({ price:NY_OPEN_P, color:'rgba(245,158,11,0.8)', lineWidth:1, lineStyle:3, axisLabelVisible:true, title:`NY OPEN ${NY_OPEN_P.toLocaleString()}` });
+
+// Session banners
+const topPrice = Math.max(...candles.map(c=>c.high)) + 300;
+function addBand(s,e,tc,bc) {
+  const b = chart.addAreaSeries({ topColor:tc, bottomColor:bc, lineColor:'rgba(0,0,0,0)', crosshairMarkerVisible:false });
+  b.setData([{time:s,value:topPrice},{time:e,value:topPrice}]);
+}
+addBand(ASIA_START_UTC,   LONDON_START_UTC, 'rgba(6,182,212,0.10)',  'rgba(6,182,212,0.03)');
+addBand(LONDON_START_UTC, NY_OPEN_UTC,      'rgba(245,158,11,0.10)', 'rgba(245,158,11,0.03)');
+addBand(NY_OPEN_UTC,      NY_CLOSE_UTC,     'rgba(0,255,128,0.08)',  'rgba(0,255,128,0.02)');
+
+// Session H/L
+function shL(from,to) {
+  const s=candles.filter(c=>c.time>=from&&c.time<=to);
+  return s.length?{h:Math.max(...s.map(c=>c.high)),l:Math.min(...s.map(c=>c.low))}:null;
+}
+const aHL=shL(ASIA_START_UTC, LONDON_START_UTC-1);
+if(aHL) {
+  series.createPriceLine({price:aHL.h,color:'rgba(6,182,212,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`ASIA H`});
+  series.createPriceLine({price:aHL.l,color:'rgba(6,182,212,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`ASIA L`});
+}
+const lHL=shL(LONDON_START_UTC, NY_OPEN_UTC-1);
+if(lHL) {
+  series.createPriceLine({price:lHL.h,color:'rgba(245,158,11,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`LON H`});
+  series.createPriceLine({price:lHL.l,color:'rgba(245,158,11,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`LON L`});
+}
+const nyHL=shL(NY_OPEN_UTC, NY_CLOSE_UTC);
+if(nyHL) {
+  series.createPriceLine({price:nyHL.h,color:'rgba(0,255,128,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`NY H`});
+  series.createPriceLine({price:nyHL.l,color:'rgba(0,255,128,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`NY L`});
+}
+
+chart.timeScale().fitContent();
+window.addEventListener('resize', ()=>chart.applyOptions({width:chartEl.offsetWidth}));
+</script>
+
+</body>
+</html>
