@@ -1,11 +1,11 @@
 {
   "agent": 3,
   "name": "Volatility Analyst",
-  "timestamp": "2026-12-11T06:16:21.614858Z",
-  "vix_value": 28.87,
+  "timestamp": "2026-12-12T06:14:24.247015Z",
+  "vix_value": 34.14,
   "vix_status": "PANIC",
   "raw_inputs": {
-    "VXN": 28.87,
+    "VXN": 34.14,
     "GEX_B": 2.3,
     "DIX": null
   },
@@ -13,7 +13,7 @@
     "level": "PANIC",
     "signal": "BEARISH",
     "score": 20,
-    "description": "VXN 28.87 — Pánico. No operar longs sin cobertura.",
+    "description": "VXN 34.14 — Pánico. No operar longs sin cobertura.",
     "risk": "Continuación bajista probable"
   },
   "gex_analysis": {
