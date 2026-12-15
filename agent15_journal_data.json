@@ -1,8 +1,30 @@
 {
   "agent": 15,
   "name": "Journal Writer",
-  "generated_at": "2026-12-12T06:14:29.979006+00:00Z",
+  "generated_at": "2026-12-15T10:24:33.216649+00:00Z",
   "entries": [
+    {
+      "date": "2026-12-15",
+      "display_date": "December 15, 2026",
+      "weekday": "Tuesday",
+      "generated_at": "2026-12-15T10:24:33.216287+00:00Z",
+      "nq_price": 26367.0,
+      "nq_change_pct": 1.46,
+      "bias_score": 50,
+      "bias_label": "NEUTRAL",
+      "cot_signal": "NEUTRAL-BAJISTA",
+      "cot_net": 36037,
+      "vxn": 30.04,
+      "session_tag": "London",
+      "tag_color": "#0066ff",
+      "key_observations": [
+        "NQ futures cotizando en 26,367 (▲ 1.46% en el día).",
+        "COT: posición neta de large non-commercials = +36,037. Señal: NEUTRAL-BAJISTA.",
+        "Motor de Bias: NEUTRAL (50/100).",
+        "Volatilidad VXN: 30.04 (▲ 1.50)."
+      ],
+      "summary": "El día cerró con NQ en 26,367. El bias del motor es neutral, alineado con una señal COT neutral-bajista. NQ futures cotizando en 26,367 (▲ 1.46% en el día)."
+    },
     {
       "date": "2026-12-12",
       "display_date": "December 12, 2026",
@@ -199,27 +221,6 @@
         "Volatilidad VXN: 30.04 (▲ 1.50)."
       ],
       "summary": "El día cerró con NQ en 27,304. El bias del motor es neutral, alineado con una señal COT neutral-bajista. NQ futures cotizando en 27,304 (▲ 0.00% en el día)."
-    },
-    {
-      "date": "2026-11-27",
-      "display_date": "November 27, 2026",
-      "weekday": "Friday",
-      "generated_at": "2026-11-27T21:44:07.265522+00:00Z",
-      "nq_price": 26765.0,
-      "nq_change_pct": 2.55,
-      "bias_score": 50,
-      "bias_label": "NEUTRAL",
-      "cot_signal": "NEUTRAL-BAJISTA",
-      "cot_net": 36037,
-      "vxn": 30.04,
-      "session_tag": "Asia / Off-Hours",
-      "tag_color": "#64748b",
-      "key_observations": [
-        "NQ futures cotizando en 26,765 (▲ 2.55% en el día).",
-        "COT: posición neta de large non-commercials = +36,037. Señal: NEUTRAL-BAJISTA.",
-        "Volatilidad VXN: 30.04 (▲ 1.50)."
-      ],
-      "summary": "El día cerró con NQ en 26,765. El bias del motor es neutral, alineado con una señal COT neutral-bajista. NQ futures cotizando en 26,765 (▲ 2.55% en el día)."
     }
   ]
 }
