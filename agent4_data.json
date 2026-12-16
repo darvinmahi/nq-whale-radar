@@ -1,16 +1,16 @@
 {
   "agent": 4,
-  "timestamp": "2026-12-16T06:12:16.649820Z",
-  "verdict": "⚪ NEUTRAL (51/100) — Sin sesgo claro — operar el rango o esperar catalizador.",
-  "global_score": 51,
+  "timestamp": "2026-12-16T21:27:49.738894Z",
+  "verdict": "⚪ NEUTRAL (49/100) — Sin sesgo claro — operar el rango o esperar catalizador.",
+  "global_score": 49,
   "global_label": "NEUTRAL",
   "icon": "⚪",
   "layers": {
     "positioning": 50,
-    "macro": 50.0,
+    "macro": 45.85,
     "liquidity": 40.0,
     "timing": 56.0,
-    "algorithmic": 50.0,
+    "algorithmic": 36.0,
     "order_flow": 50
   }
 }
