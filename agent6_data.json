@@ -1,18 +1,18 @@
 {
     "agent": 6,
     "name": "ICT & SMC Master",
-    "timestamp": "2026-12-15T10:24:29.012152Z",
+    "timestamp": "2026-12-16T06:12:12.342824Z",
     "ict": {
-        "pd_array": "PREMIUM",
+        "pd_array": "DISCOUNT",
         "equilibrium": 24816.595703125,
         "has_liquidity_sweep": "BULLISH"
     },
     "smc": {
         "last_bull_ob_price": 24455.400390625,
-        "fvg_status": "NEUTRAL",
-        "institution_bias": "BEARISH"
+        "fvg_status": "ZONA_COMPRA",
+        "institution_bias": "BULLISH"
     },
-    "signal": "BEARISH",
+    "signal": "BULLISH",
     "confidence": 85,
-    "details": "ICT SETUP: Liquidity Sweep en zona de PREMIUM detectado. Riesgo de reversi\u00f3n bajista."
+    "details": "ICT SETUP: Liquidity Sweep en zona de DISCOUNT detectado. Alta probabilidad alcista."
 }

@@ -1,11 +1,11 @@
 {
     "agent": 9,
     "name": "Silver Bullet Tracker",
-    "timestamp": "2026-12-15T10:24:29.007764+00:00Z",
-    "ny_time": "05:24",
+    "timestamp": "2026-12-16T06:12:12.341233+00:00Z",
+    "ny_time": "01:12",
     "status": "UPCOMING",
-    "active_window": "NY AM SB",
+    "active_window": "London SB",
     "macro_confluence": "NEUTRAL",
     "action": "ESPERAR VENTANA",
-    "countdown": "En 4h 36m"
+    "countdown": "En 1h 48m"
 }
