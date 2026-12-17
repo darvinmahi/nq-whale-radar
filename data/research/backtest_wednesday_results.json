@@ -530,12 +530,12 @@
       "date": "2026-12-16",
       "day": "Miércoles",
       "direction": "BULLISH",
-      "ny_open": 26376.0,
-      "ny_close": 26512.0,
+      "ny_open": 26375.25,
+      "ny_close": 26510.5,
       "ny_high": 26646.25,
       "ny_low": 26062.0,
       "ny_range": 584.25,
-      "ny_move": 136.0,
+      "ny_move": 135.25,
       "poc": 26274.0,
       "vah": 26411.5,
       "val": 26086.5,
@@ -548,5 +548,5 @@
     "NEUTRAL": 0
   },
   "total_wednesdays": 36,
-  "updated_at": "2026-12-16T16:27:52 ET"
+  "updated_at": "2026-12-16T20:51:56 ET"
 }
