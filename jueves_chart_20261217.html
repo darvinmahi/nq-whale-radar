@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="120">
+  <title>NQ — Jueves 2026-12-17 | LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg:#04020c; --card:#0c0a1e; --border:#1e1a3a;
+      --purple:#7c3aed; --cyan:#06b6d4; --green:#10b981;
+      --red:#ef4444; --amber:#f59e0b; --gray:#64748b;
+      --text:#e2e8f0; --muted:#94a3b8;
+      --bull:#10b981; --bear:#ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+    .mono{font-family:'JetBrains Mono',monospace}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+
+    .top-bar{background:linear-gradient(135deg,#0c0a1e,#110d2a);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .logo-badge{background:linear-gradient(135deg,var(--purple),#4f46e5);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:1px;}
+    .back-btn{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#a78bfa;font-size:13px;font-weight:600;padding:7px 16px;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;}
+    .back-btn:hover{background:rgba(124,58,237,.28)}
+
+    .page{max-width:1500px;margin:0 auto;padding:20px 18px}
+
+    .date-header{background:linear-gradient(135deg,#0c0a1e,#130f2a);border:1px solid var(--border);border-radius:16px;padding:18px 24px;position:relative;overflow:hidden;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .date-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#f59e0b,var(--green),var(--cyan),var(--purple));}
+
+    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
+    .stat-card{background:linear-gradient(135deg,#0c0a1e,#130f2a);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;transition:border-color .2s;}
+    .stat-card:hover{border-color:rgba(124,58,237,.4);}
+    .stat-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+    .stat-value{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700}
+    .c-green{color:var(--green)} .c-red{color:var(--red)} .c-cyan{color:var(--cyan)}
+    .c-amber{color:var(--amber)} .c-purple{color:#a78bfa} .c-gray{color:var(--muted)}
+    .c-bull{color:var(--bull)} .c-bear{color:var(--bear)}
+
+    .setup-box{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(124,58,237,.08));border:1px solid rgba(245,158,11,.3);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+    .setup-title{font-size:11px;font-weight:700;color:#fcd34d;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+    .setup-text{font-size:13px;color:var(--muted);line-height:1.7}
+
+    .chart-section-label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;padding-left:4px;}
+    .chart-section-label::before{content:'';display:block;width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--purple),var(--cyan));}
+
+    .chart-frame{background:linear-gradient(135deg,#09071a,#0e0b24);border:2px solid transparent;border-radius:20px;padding:3px;position:relative;margin-bottom:20px;box-shadow:0 0 0 1px rgba(124,58,237,0.35),0 20px 60px rgba(0,0,0,0.7);}
+    .chart-wrap{background:linear-gradient(180deg,#0c0a1e,#08061a);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;}
+    .chart-top{padding:14px 20px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#0c0a1e,#110d2a);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .chart-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+    .leg-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .leg-i{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+    .leg-dash{width:18px;height:0;border-top:2px dashed}
+    #chart{width:100%;height:680px}
+    .foot{text-align:center;padding:20px;color:var(--muted);font-size:11px}
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="logo-badge">NQ RADAR</div>
+    <span style="color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace">2026-12-17 · JUEVES · 5 MIN</span>
+    <div style="background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px">✅ DATOS REALES NQ=F</div>
+  </div>
+  <a href="index.html" class="back-btn">← Panel Principal</a>
+</div>
+
+<div class="page">
+
+  <div class="date-header">
+    <div>
+      <div style="font-size:20px;font-weight:900;margin-bottom:4px">📅 Jueves 17 de Diciembre 2026 — Sesión NQ Futures</div>
+      <div style="color:var(--muted);font-size:12px">🌏 Asia (6PM ET Miércoles) → 🇬🇧 London 2AM → 🗽 NY Open 9:30AM → 🏁 Cierre 4PM ET</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      
+<div style="display:flex;align-items:center;gap:8px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);padding:6px 14px;border-radius:20px">
+  <span style="width:8px;height:8px;background:#ef4444;border-radius:50%;animation:pulse 1.2s ease-in-out infinite"></span>
+  <span style="color:#fca5a5;font-size:12px;font-weight:700">LIVE · 13:08 ET</span>
+</div>
+
+      <span style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#10b981;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700">↑ BULLISH</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-label">Day High</div><div class="stat-value c-cyan">27,589.75</div></div>
+    <div class="stat-card"><div class="stat-label">Day Low</div><div class="stat-value c-bear">26,500.50</div></div>
+    <div class="stat-card"><div class="stat-label">POC Pre-NY</div><div class="stat-value c-purple">27,013.00</div></div>
+    <div class="stat-card"><div class="stat-label">VAH</div><div class="stat-value c-cyan">27,050.50</div></div>
+    <div class="stat-card"><div class="stat-label">VAL</div><div class="stat-value c-green">26,725.50</div></div>
+    <div class="stat-card"><div class="stat-label">NY Open</div><div class="stat-value c-amber">27,006.25</div></div>
+    <div class="stat-card"><div class="stat-label">NY Low</div><div class="stat-value c-bear">26,985.00</div></div>
+    <div class="stat-card"><div class="stat-label">NY High</div><div class="stat-value c-bull">27,589.75</div></div>
+    <div class="stat-card"><div class="stat-label">NY Precio</div><div class="stat-value c-bull">27,569.75</div></div>
+    <div class="stat-card"><div class="stat-label">NY Range</div><div class="stat-value c-amber">604.75</div></div>
+    <div class="stat-card"><div class="stat-label">Move O→C</div><div class="stat-value c-bull">+563.50</div></div>
+    <div class="stat-card"><div class="stat-label">Velas</div><div class="stat-value c-gray">227</div></div>
+  </div>
+
+  <div class="setup-box">
+    <div class="setup-title">🎯 Setup del Jueves</div>
+    <div class="setup-text">Jueves: Jobless Claims 8:30 spike + trampa bajista 80%.</div>
+  </div>
+
+  <div class="chart-section-label">📊 Chart — 5 Min · Jueves 2026-12-17 (EN VIVO · auto-refresh 2min)</div>
+  <div class="chart-frame">
+  <div class="chart-wrap">
+    <div class="chart-top">
+      <span class="chart-title">NQ FUTURES — 5 MIN — 2026-12-17 JUEVES · 227 VELAS (NQ=F via yfinance)</span>
+      <div class="leg-row">
+        <div class="leg-i"><div class="leg-dash" style="border-color:#06b6d4"></div>VAH 27,050.50</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#7c3aed"></div>POC 27,013.00</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#10b981"></div>VAL 26,725.50</div>
+        <div class="leg-i"><div class="leg-dash" style="border-color:#f59e0b"></div>NY OPEN 27,006.25</div>
+      </div>
+    </div>
+    <div id="chart"></div>
+  </div>
+  </div>
+
+</div>
+
+<div class="foot">NQ Whale Radar © 2026 · 2026-12-17 · Jueves · 227 barras 5min · NQ=F via yfinance · Actualizado: 13:08 ET</div>
+
+<script>
+const POC       = 27013.0;
+const VAH       = 27050.5;
+const VAL       = 26725.5;
+const NY_OPEN_P = 27006.25;
+const ASIA_START_UTC   = 1797462000;
+const LONDON_START_UTC = 1797490800;
+const NY_OPEN_UTC      = 1797517800;
+const NY_CLOSE_UTC     = 1797541200;
+const candles = [{"time":1797462000,"open":26588.5,"high":26616.75,"low":26578.0,"close":26610.0},{"time":1797462300,"open":26607.75,"high":26636.75,"low":26593.75,"close":26635.75},{"time":1797462600,"open":26635.0,"high":26652.0,"low":26625.5,"close":26638.25},{"time":1797462900,"open":26638.0,"high":26650.0,"low":26621.25,"close":26641.25},{"time":1797463200,"open":26640.0,"high":26644.0,"low":26604.75,"close":26605.5},{"time":1797463500,"open":26605.75,"high":26625.5,"low":26588.75,"close":26614.75},{"time":1797463800,"open":26612.0,"high":26615.5,"low":26576.0,"close":26581.0},{"time":1797464100,"open":26581.0,"high":26600.0,"low":26569.5,"close":26596.0},{"time":1797464400,"open":26599.5,"high":26606.25,"low":26580.0,"close":26603.5},{"time":1797464700,"open":26601.5,"high":26607.75,"low":26575.0,"close":26588.25},{"time":1797465000,"open":26591.5,"high":26599.5,"low":26582.5,"close":26598.25},{"time":1797465300,"open":26602.0,"high":26608.75,"low":26590.75,"close":26599.5},{"time":1797465600,"open":26597.25,"high":26614.0,"low":26564.75,"close":26566.25},{"time":1797465900,"open":26564.0,"high":26568.75,"low":26541.0,"close":26558.75},{"time":1797466200,"open":26557.25,"high":26569.25,"low":26546.75,"close":26546.75},{"time":1797466500,"open":26523.25,"high":26525.5,"low":26522.0,"close":26525.5},{"time":1797466800,"open":26525.75,"high":26553.75,"low":26520.75,"close":26541.25},{"time":1797467100,"open":26543.25,"high":26568.75,"low":26537.25,"close":26559.25},{"time":1797467400,"open":26558.75,"high":26613.0,"low":26557.0,"close":26611.0},{"time":1797467700,"open":26612.25,"high":26620.0,"low":26578.0,"close":26582.75},{"time":1797468000,"open":26584.5,"high":26595.0,"low":26561.5,"close":26574.75},{"time":1797468300,"open":26576.0,"high":26589.5,"low":26564.0,"close":26573.75},{"time":1797468600,"open":26573.75,"high":26587.0,"low":26562.25,"close":26582.5},{"time":1797468900,"open":26583.75,"high":26596.5,"low":26577.75,"close":26589.75},{"time":1797469200,"open":26590.5,"high":26622.25,"low":26572.5,"close":26613.25},{"time":1797469500,"open":26613.25,"high":26613.25,"low":26567.0,"close":26567.75},{"time":1797469800,"open":26569.5,"high":26572.25,"low":26527.75,"close":26536.75},{"time":1797470100,"open":26538.0,"high":26539.25,"low":26500.5,"close":26520.0},{"time":1797470400,"open":26520.5,"high":26582.5,"low":26513.75,"close":26581.25},{"time":1797470700,"open":26579.25,"high":26609.5,"low":26564.5,"close":26580.5},{"time":1797471000,"open":26580.25,"high":26615.25,"low":26566.0,"close":26608.0},{"time":1797471300,"open":26605.25,"high":26645.0,"low":26604.25,"close":26636.5},{"time":1797471600,"open":26637.0,"high":26678.0,"low":26610.25,"close":26659.25},{"time":1797471900,"open":26659.0,"high":26664.75,"low":26629.5,"close":26640.75},{"time":1797472200,"open":26643.5,"high":26695.5,"low":26624.75,"close":26687.25},{"time":1797472500,"open":26686.25,"high":26704.75,"low":26668.25,"close":26703.0},{"time":1797472800,"open":26701.25,"high":26702.5,"low":26668.0,"close":26694.75},{"time":1797473100,"open":26696.5,"high":26746.0,"low":26691.25,"close":26739.5},{"time":1797473400,"open":26740.25,"high":26775.0,"low":26734.25,"close":26758.0},{"time":1797473700,"open":26756.25,"high":26767.75,"low":26748.25,"close":26752.5},{"time":1797474000,"open":26754.25,"high":26775.25,"low":26748.25,"close":26748.75},{"time":1797474300,"open":26750.25,"high":26755.75,"low":26725.25,"close":26730.75},{"time":1797474600,"open":26731.25,"high":26754.25,"low":26702.0,"close":26751.5},{"time":1797474900,"open":26751.0,"high":26805.25,"low":26751.0,"close":26798.75},{"time":1797475200,"open":26798.25,"high":26826.75,"low":26790.75,"close":26819.0},{"time":1797475500,"open":26818.5,"high":26826.0,"low":26778.5,"close":26785.25},{"time":1797475800,"open":26784.25,"high":26791.5,"low":26762.25,"close":26788.5},{"time":1797476100,"open":26789.0,"high":26802.0,"low":26773.75,"close":26791.75},{"time":1797476400,"open":26791.25,"high":26804.75,"low":26778.25,"close":26790.75},{"time":1797476700,"open":26791.5,"high":26797.5,"low":26769.25,"close":26770.5},{"time":1797477000,"open":26772.75,"high":26790.0,"low":26771.0,"close":26779.75},{"time":1797477300,"open":26780.0,"high":26787.25,"low":26759.75,"close":26761.25},{"time":1797477600,"open":26763.25,"high":26777.5,"low":26745.0,"close":26747.5},{"time":1797477900,"open":26745.0,"high":26762.25,"low":26744.25,"close":26753.25},{"time":1797478200,"open":26754.75,"high":26763.0,"low":26746.25,"close":26748.0},{"time":1797478500,"open":26747.0,"high":26749.25,"low":26714.25,"close":26721.75},{"time":1797478800,"open":26722.25,"high":26737.5,"low":26718.75,"close":26733.5},{"time":1797479100,"open":26735.75,"high":26742.25,"low":26722.25,"close":26726.25},{"time":1797479400,"open":26727.25,"high":26762.75,"low":26720.25,"close":26761.25},{"time":1797479700,"open":26760.75,"high":26777.0,"low":26756.5,"close":26771.0},{"time":1797480000,"open":26773.5,"high":26781.75,"low":26758.0,"close":26762.75},{"time":1797480300,"open":26763.0,"high":26769.5,"low":26755.25,"close":26757.75},{"time":1797480600,"open":26756.0,"high":26758.5,"low":26742.25,"close":26754.75},{"time":1797480900,"open":26754.75,"high":26777.5,"low":26749.25,"close":26774.5},{"time":1797481200,"open":26777.25,"high":26780.0,"low":26765.5,"close":26777.25},{"time":1797481500,"open":26777.25,"high":26794.25,"low":26774.75,"close":26793.0},{"time":1797481800,"open":26791.5,"high":26797.0,"low":26782.5,"close":26794.5},{"time":1797482100,"open":26792.5,"high":26793.75,"low":26777.25,"close":26786.5},{"time":1797482400,"open":26785.75,"high":26794.25,"low":26782.25,"close":26782.5},{"time":1797482700,"open":26784.5,"high":26796.75,"low":26780.75,"close":26791.25},{"time":1797483000,"open":26789.75,"high":26796.75,"low":26784.5,"close":26786.25},{"time":1797483300,"open":26784.0,"high":26789.5,"low":26781.0,"close":26782.5},{"time":1797483900,"open":26780.5,"high":26781.75,"low":26770.25,"close":26771.25},{"time":1797484200,"open":26771.5,"high":26771.5,"low":26755.0,"close":26763.25},{"time":1797484500,"open":26762.25,"high":26793.75,"low":26760.5,"close":26793.75},{"time":1797484800,"open":26793.5,"high":26800.0,"low":26788.25,"close":26794.25},{"time":1797485100,"open":26801.25,"high":26805.0,"low":26782.75,"close":26801.0},{"time":1797485400,"open":26800.75,"high":26816.75,"low":26793.25,"close":26806.5},{"time":1797485700,"open":26805.0,"high":26823.5,"low":26801.0,"close":26817.25},{"time":1797486000,"open":26815.75,"high":26823.0,"low":26807.5,"close":26808.75},{"time":1797486300,"open":26806.75,"high":26808.75,"low":26792.5,"close":26807.25},{"time":1797486600,"open":26807.75,"high":26812.0,"low":26796.0,"close":26810.75},{"time":1797486900,"open":26808.5,"high":26833.5,"low":26805.0,"close":26830.5},{"time":1797487200,"open":26831.0,"high":26858.25,"low":26825.25,"close":26853.25},{"time":1797487500,"open":26853.5,"high":26853.5,"low":26840.0,"close":26845.0},{"time":1797487800,"open":26845.75,"high":26872.25,"low":26844.75,"close":26869.0},{"time":1797488100,"open":26868.25,"high":26872.0,"low":26843.25,"close":26844.75},{"time":1797488400,"open":26844.75,"high":26860.5,"low":26844.25,"close":26859.0},{"time":1797488700,"open":26860.75,"high":26885.0,"low":26846.5,"close":26848.25},{"time":1797489000,"open":26849.25,"high":26860.25,"low":26834.75,"close":26857.0},{"time":1797489300,"open":26857.75,"high":26871.0,"low":26856.0,"close":26869.0},{"time":1797489600,"open":26870.75,"high":26873.25,"low":26852.0,"close":26856.25},{"time":1797489900,"open":26856.75,"high":26879.5,"low":26849.0,"close":26870.0},{"time":1797490200,"open":26869.75,"high":26880.75,"low":26867.0,"close":26871.25},{"time":1797490500,"open":26870.75,"high":26873.5,"low":26833.0,"close":26837.5},{"time":1797490800,"open":26837.0,"high":26841.25,"low":26821.0,"close":26825.0},{"time":1797491100,"open":26825.5,"high":26845.0,"low":26822.0,"close":26823.5},{"time":1797491400,"open":26826.75,"high":26829.25,"low":26811.75,"close":26818.25},{"time":1797491700,"open":26818.25,"high":26843.25,"low":26816.25,"close":26838.75},{"time":1797492000,"open":26838.5,"high":26856.0,"low":26831.5,"close":26852.0},{"time":1797492300,"open":26853.75,"high":26853.75,"low":26841.5,"close":26847.75},{"time":1797492600,"open":26847.25,"high":26848.5,"low":26825.0,"close":26829.0},{"time":1797492900,"open":26829.5,"high":26837.25,"low":26816.75,"close":26835.5},{"time":1797493200,"open":26836.0,"high":26839.5,"low":26817.5,"close":26822.75},{"time":1797493500,"open":26821.25,"high":26825.5,"low":26813.5,"close":26823.0},{"time":1797493800,"open":26823.5,"high":26828.0,"low":26806.75,"close":26809.5},{"time":1797494100,"open":26812.5,"high":26829.25,"low":26807.0,"close":26828.5},{"time":1797494400,"open":26827.75,"high":26837.5,"low":26803.25,"close":26823.75},{"time":1797494700,"open":26825.5,"high":26840.5,"low":26818.0,"close":26832.5},{"time":1797495000,"open":26836.25,"high":26867.5,"low":26834.5,"close":26866.25},{"time":1797495300,"open":26866.0,"high":26888.0,"low":26862.5,"close":26877.75},{"time":1797495600,"open":26881.25,"high":26885.5,"low":26867.75,"close":26877.75},{"time":1797495900,"open":26877.75,"high":26883.25,"low":26854.75,"close":26882.75},{"time":1797496200,"open":26884.75,"high":26885.5,"low":26862.5,"close":26869.25},{"time":1797496500,"open":26871.0,"high":26891.5,"low":26864.75,"close":26890.0},{"time":1797496800,"open":26889.25,"high":26912.25,"low":26885.0,"close":26909.75},{"time":1797497100,"open":26909.75,"high":26924.5,"low":26904.0,"close":26924.5},{"time":1797497400,"open":26923.25,"high":26924.75,"low":26895.5,"close":26897.5},{"time":1797497700,"open":26898.25,"high":26898.25,"low":26877.25,"close":26892.25},{"time":1797498000,"open":26890.5,"high":26916.5,"low":26885.5,"close":26907.75},{"time":1797498300,"open":26909.5,"high":26940.75,"low":26905.5,"close":26933.25},{"time":1797498600,"open":26937.5,"high":26952.75,"low":26936.5,"close":26948.75},{"time":1797498900,"open":26948.5,"high":26952.5,"low":26937.5,"close":26939.0},{"time":1797499200,"open":26940.25,"high":26963.5,"low":26935.25,"close":26962.75},{"time":1797499500,"open":26962.25,"high":26985.75,"low":26962.0,"close":26975.5},{"time":1797499800,"open":26976.75,"high":27017.75,"low":26976.25,"close":27010.0},{"time":1797500100,"open":27012.75,"high":27054.0,"low":27009.75,"close":27043.5},{"time":1797500400,"open":27045.5,"high":27046.0,"low":27015.25,"close":27016.25},{"time":1797500700,"open":27016.5,"high":27047.25,"low":27015.0,"close":27036.25},{"time":1797501000,"open":27036.0,"high":27043.0,"low":27019.75,"close":27027.5},{"time":1797501300,"open":27028.25,"high":27028.75,"low":27002.0,"close":27018.0},{"time":1797501600,"open":27017.75,"high":27042.5,"low":27013.75,"close":27014.5},{"time":1797501900,"open":27013.25,"high":27015.75,"low":27001.75,"close":27009.25},{"time":1797502200,"open":27011.75,"high":27013.0,"low":26997.5,"close":27001.75},{"time":1797502500,"open":27001.75,"high":27002.25,"low":26985.25,"close":26996.0},{"time":1797502800,"open":26995.25,"high":27008.5,"low":26981.75,"close":27008.5},{"time":1797503100,"open":27010.25,"high":27018.0,"low":27003.25,"close":27007.75},{"time":1797503400,"open":27008.5,"high":27021.5,"low":27001.5,"close":27008.75},{"time":1797503700,"open":27008.0,"high":27027.25,"low":27002.25,"close":27020.75},{"time":1797504000,"open":27020.0,"high":27024.25,"low":27012.75,"close":27019.0},{"time":1797504300,"open":27019.5,"high":27033.0,"low":27014.75,"close":27032.5},{"time":1797504600,"open":27031.75,"high":27043.0,"low":27028.75,"close":27028.75},{"time":1797504900,"open":27028.0,"high":27033.25,"low":27022.5,"close":27032.0},{"time":1797505200,"open":27032.75,"high":27040.0,"low":27019.0,"close":27023.0},{"time":1797505500,"open":27024.5,"high":27037.0,"low":27022.0,"close":27026.0},{"time":1797505800,"open":27030.0,"high":27039.0,"low":27008.25,"close":27009.5},{"time":1797506100,"open":27005.5,"high":27018.75,"low":26995.0,"close":27012.25},{"time":1797506400,"open":27011.5,"high":27024.0,"low":27008.75,"close":27011.5},{"time":1797506700,"open":27012.0,"high":27012.0,"low":26984.5,"close":26987.5},{"time":1797507000,"open":26987.25,"high":26992.0,"low":26976.25,"close":26992.0},{"time":1797507300,"open":26992.5,"high":27004.25,"low":26978.75,"close":26979.0},{"time":1797507600,"open":26978.75,"high":26982.5,"low":26963.5,"close":26966.75},{"time":1797507900,"open":26967.0,"high":27027.25,"low":26966.0,"close":27021.75},{"time":1797508200,"open":27020.5,"high":27038.5,"low":27014.0,"close":27032.5},{"time":1797508500,"open":27032.25,"high":27039.0,"low":27027.5,"close":27030.0},{"time":1797508800,"open":27029.5,"high":27042.0,"low":27001.5,"close":27022.5},{"time":1797509100,"open":27025.0,"high":27027.75,"low":27006.25,"close":27014.5},{"time":1797509400,"open":27013.75,"high":27037.5,"low":27013.75,"close":27031.0},{"time":1797509700,"open":27030.5,"high":27049.25,"low":27029.0,"close":27046.25},{"time":1797510000,"open":27046.0,"high":27058.0,"low":27038.75,"close":27052.75},{"time":1797510300,"open":27051.75,"high":27064.5,"low":27024.5,"close":27024.5},{"time":1797510600,"open":27025.25,"high":27035.75,"low":27013.25,"close":27024.25},{"time":1797510900,"open":27022.5,"high":27034.5,"low":27011.5,"close":27029.25},{"time":1797511200,"open":27029.25,"high":27044.0,"low":27023.25,"close":27034.25},{"time":1797511500,"open":27035.0,"high":27057.25,"low":27026.75,"close":27027.0},{"time":1797511800,"open":27026.25,"high":27031.75,"low":27002.5,"close":27010.0},{"time":1797512100,"open":27010.0,"high":27015.0,"low":26997.75,"close":27008.75},{"time":1797512400,"open":27010.25,"high":27043.25,"low":27001.75,"close":27036.25},{"time":1797512700,"open":27034.5,"high":27049.5,"low":27026.25,"close":27034.5},{"time":1797513000,"open":27036.25,"high":27040.25,"low":27011.0,"close":27028.75},{"time":1797513300,"open":27025.25,"high":27029.5,"low":27003.0,"close":27015.0},{"time":1797513600,"open":27015.0,"high":27016.25,"low":26969.75,"close":26989.5},{"time":1797513900,"open":26991.25,"high":26994.0,"low":26970.25,"close":26974.75},{"time":1797514200,"open":26975.5,"high":26979.75,"low":26917.25,"close":26920.0},{"time":1797514500,"open":26920.0,"high":26934.5,"low":26904.5,"close":26927.75},{"time":1797514800,"open":26924.5,"high":26935.0,"low":26917.75,"close":26930.5},{"time":1797515100,"open":26930.75,"high":26934.25,"low":26903.0,"close":26918.25},{"time":1797515400,"open":26917.25,"high":26940.0,"low":26902.0,"close":26937.5},{"time":1797515700,"open":26937.75,"high":26978.75,"low":26933.0,"close":26975.5},{"time":1797516000,"open":26975.75,"high":26981.5,"low":26947.75,"close":26950.75},{"time":1797516300,"open":26952.0,"high":26985.25,"low":26946.75,"close":26975.5},{"time":1797516600,"open":26973.25,"high":26984.25,"low":26964.0,"close":26980.5},{"time":1797516900,"open":26980.5,"high":26991.0,"low":26966.5,"close":26980.0},{"time":1797517200,"open":26979.25,"high":26983.0,"low":26964.25,"close":26976.75},{"time":1797517500,"open":26978.0,"high":27014.0,"low":26952.0,"close":27008.0},{"time":1797517800,"open":27006.25,"high":27104.75,"low":26985.0,"close":27099.0},{"time":1797518100,"open":27099.75,"high":27159.25,"low":27075.0,"close":27151.0},{"time":1797518400,"open":27153.5,"high":27185.5,"low":27125.25,"close":27176.0},{"time":1797518700,"open":27173.75,"high":27275.25,"low":27165.0,"close":27258.0},{"time":1797519000,"open":27258.75,"high":27280.0,"low":27232.0,"close":27265.0},{"time":1797519300,"open":27264.5,"high":27309.5,"low":27260.0,"close":27288.75},{"time":1797519600,"open":27289.25,"high":27326.0,"low":27242.75,"close":27313.25},{"time":1797519900,"open":27314.75,"high":27370.0,"low":27301.75,"close":27347.0},{"time":1797520200,"open":27349.75,"high":27396.25,"low":27345.0,"close":27385.0},{"time":1797520500,"open":27384.0,"high":27390.75,"low":27345.0,"close":27361.0},{"time":1797520800,"open":27360.25,"high":27371.75,"low":27316.75,"close":27331.25},{"time":1797521100,"open":27331.5,"high":27371.0,"low":27318.0,"close":27338.5},{"time":1797521400,"open":27340.5,"high":27349.0,"low":27313.25,"close":27334.5},{"time":1797521700,"open":27335.0,"high":27342.25,"low":27284.0,"close":27317.0},{"time":1797522000,"open":27316.5,"high":27355.0,"low":27297.0,"close":27351.25},{"time":1797522300,"open":27351.5,"high":27390.75,"low":27338.75,"close":27390.0},{"time":1797522600,"open":27390.5,"high":27393.75,"low":27357.5,"close":27372.25},{"time":1797522900,"open":27371.5,"high":27374.25,"low":27342.75,"close":27355.25},{"time":1797523200,"open":27355.0,"high":27381.75,"low":27343.0,"close":27375.75},{"time":1797523500,"open":27375.75,"high":27404.25,"low":27367.5,"close":27402.25},{"time":1797523800,"open":27402.0,"high":27444.5,"low":27385.25,"close":27441.25},{"time":1797524100,"open":27441.0,"high":27453.5,"low":27419.25,"close":27438.25},{"time":1797524400,"open":27438.75,"high":27480.0,"low":27433.75,"close":27457.75},{"time":1797524700,"open":27457.25,"high":27490.0,"low":27454.0,"close":27486.0},{"time":1797525000,"open":27486.25,"high":27509.25,"low":27485.75,"close":27506.0},{"time":1797525300,"open":27504.0,"high":27510.75,"low":27478.75,"close":27490.0},{"time":1797525600,"open":27490.0,"high":27537.75,"low":27489.0,"close":27532.75},{"time":1797525900,"open":27533.25,"high":27547.25,"low":27523.0,"close":27534.75},{"time":1797526200,"open":27535.25,"high":27553.75,"low":27526.5,"close":27544.0},{"time":1797526500,"open":27546.0,"high":27552.25,"low":27524.75,"close":27526.0},{"time":1797526800,"open":27526.5,"high":27551.0,"low":27514.75,"close":27540.5},{"time":1797527100,"open":27540.25,"high":27573.5,"low":27539.5,"close":27549.5},{"time":1797527400,"open":27548.0,"high":27548.0,"low":27504.25,"close":27514.0},{"time":1797527700,"open":27514.75,"high":27526.75,"low":27494.5,"close":27505.0},{"time":1797528000,"open":27503.75,"high":27535.0,"low":27500.75,"close":27509.25},{"time":1797528300,"open":27509.5,"high":27523.75,"low":27500.25,"close":27523.75},{"time":1797528600,"open":27524.75,"high":27558.75,"low":27522.75,"close":27551.0},{"time":1797528900,"open":27552.5,"high":27559.0,"low":27539.0,"close":27543.25},{"time":1797529200,"open":27544.75,"high":27563.75,"low":27540.75,"close":27552.75},{"time":1797529500,"open":27553.75,"high":27587.0,"low":27547.0,"close":27584.75},{"time":1797529800,"open":27585.75,"high":27589.75,"low":27564.0,"close":27577.25},{"time":1797530100,"open":27577.75,"high":27581.0,"low":27566.5,"close":27569.75}];
+
+const chartEl = document.getElementById('chart');
+const chart = LightweightCharts.createChart(chartEl, {
+  width: chartEl.offsetWidth, height: 680,
+  layout: { background: { color: '#08061a' }, textColor: '#64748b', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' },
+  grid: { vertLines: { color: 'rgba(124,58,237,0.06)' }, horzLines: { color: 'rgba(124,58,237,0.06)' } },
+  crosshair: { mode: LightweightCharts.CrosshairMode.Normal, vertLine: { color: 'rgba(6,182,212,0.5)', width: 1, style: 2 }, horzLine: { color: 'rgba(6,182,212,0.5)', width: 1, style: 2 } },
+  rightPriceScale: { borderColor: 'rgba(30,26,58,0.8)', textColor: '#64748b', scaleMargins: { top: 0.05, bottom: 0.05 } },
+  timeScale: {
+    borderColor: 'rgba(30,26,58,0.8)', timeVisible: true, secondsVisible: false,
+    tickMarkFormatter: (t) => {
+      const d = new Date(t*1000), h=((d.getUTCHours()-4+24)%24), m=d.getUTCMinutes();
+      return m===0 ? `${h}:00` : `${h}:${m.toString().padStart(2,'0')}`;
+    },
+  },
+  handleScroll: { mouseWheel:true, pressedMouseMove:true },
+  handleScale:  { mouseWheel:true, pinch:true },
+});
+
+const series = chart.addCandlestickSeries({
+  upColor:'rgba(16,185,129,0.08)', downColor:'rgba(139,92,246,0.08)',
+  borderUpColor:'#10b981', borderDownColor:'#8b5cf6',
+  wickUpColor:'#10b981', wickDownColor:'#8b5cf6',
+  borderVisible:true, wickVisible:true,
+  priceFormat: { type:'price', precision:2, minMove:0.25 },
+});
+series.setData(candles);
+
+// Price lines
+series.createPriceLine({ price:VAH,      color:'rgba(0,255,128,0.6)',   lineWidth:1, lineStyle:2, axisLabelVisible:true, title:`VAH ${VAH.toLocaleString()}` });
+series.createPriceLine({ price:POC,      color:'#00ff80',               lineWidth:2, lineStyle:0, axisLabelVisible:true, title:`POC ${POC.toLocaleString()}` });
+series.createPriceLine({ price:VAL,      color:'rgba(0,255,128,0.6)',   lineWidth:1, lineStyle:2, axisLabelVisible:true, title:`VAL ${VAL.toLocaleString()}` });
+series.createPriceLine({ price:NY_OPEN_P, color:'rgba(245,158,11,0.8)', lineWidth:1, lineStyle:3, axisLabelVisible:true, title:`NY OPEN ${NY_OPEN_P.toLocaleString()}` });
+
+// Session banners
+const topPrice = Math.max(...candles.map(c=>c.high)) + 300;
+function addBand(s,e,tc,bc) {
+  const b = chart.addAreaSeries({ topColor:tc, bottomColor:bc, lineColor:'rgba(0,0,0,0)', crosshairMarkerVisible:false });
+  b.setData([{time:s,value:topPrice},{time:e,value:topPrice}]);
+}
+addBand(ASIA_START_UTC,   LONDON_START_UTC, 'rgba(6,182,212,0.10)',  'rgba(6,182,212,0.03)');
+addBand(LONDON_START_UTC, NY_OPEN_UTC,      'rgba(245,158,11,0.10)', 'rgba(245,158,11,0.03)');
+addBand(NY_OPEN_UTC,      NY_CLOSE_UTC,     'rgba(0,255,128,0.08)',  'rgba(0,255,128,0.02)');
+
+// Session H/L
+function shL(from,to) {
+  const s=candles.filter(c=>c.time>=from&&c.time<=to);
+  return s.length?{h:Math.max(...s.map(c=>c.high)),l:Math.min(...s.map(c=>c.low))}:null;
+}
+const aHL=shL(ASIA_START_UTC, LONDON_START_UTC-1);
+if(aHL) {
+  series.createPriceLine({price:aHL.h,color:'rgba(6,182,212,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`ASIA H`});
+  series.createPriceLine({price:aHL.l,color:'rgba(6,182,212,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`ASIA L`});
+}
+const lHL=shL(LONDON_START_UTC, NY_OPEN_UTC-1);
+if(lHL) {
+  series.createPriceLine({price:lHL.h,color:'rgba(245,158,11,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`LON H`});
+  series.createPriceLine({price:lHL.l,color:'rgba(245,158,11,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`LON L`});
+}
+const nyHL=shL(NY_OPEN_UTC, NY_CLOSE_UTC);
+if(nyHL) {
+  series.createPriceLine({price:nyHL.h,color:'rgba(0,255,128,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`NY H`});
+  series.createPriceLine({price:nyHL.l,color:'rgba(0,255,128,0.9)',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:`NY L`});
+}
+
+chart.timeScale().fitContent();
+window.addEventListener('resize', ()=>chart.applyOptions({width:chartEl.offsetWidth}));
+</script>
+
+</body>
+</html>
