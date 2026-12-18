@@ -1,11 +1,11 @@
 {
   "agent": 3,
   "name": "Volatility Analyst",
-  "timestamp": "2026-12-17T22:19:51.789887Z",
-  "vix_value": 27.92,
+  "timestamp": "2026-12-18T17:56:11.399535Z",
+  "vix_value": 27.11,
   "vix_status": "ELEVATED",
   "raw_inputs": {
-    "VXN": 27.92,
+    "VXN": 27.11,
     "GEX_B": 2.3,
     "DIX": null
   },
@@ -13,7 +13,7 @@
     "level": "ELEVATED",
     "signal": "NEUTRAL",
     "score": 35,
-    "description": "VXN 27.92 — Volatilidad elevada. Reducir tamaño.",
+    "description": "VXN 27.11 — Volatilidad elevada. Reducir tamaño.",
     "risk": "Movimientos erráticos probables"
   },
   "gex_analysis": {

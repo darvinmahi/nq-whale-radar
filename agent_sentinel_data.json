@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-12-17T22:20:00.149622",
+    "timestamp": "2026-12-18T17:56:21.290942",
     "status": "HEALTHY",
     "alerts": [],
     "integrity_check": {
@@ -13,15 +13,15 @@
         },
         "agent_live_data.js": {
             "exists": true,
-            "size": 10987
+            "size": 10966
         },
         "agent1_data.json": {
             "exists": true,
-            "size": 644
+            "size": 639
         },
         "agent4_data.json": {
             "exists": true,
-            "size": 380
+            "size": 381
         }
     },
     "verdict": "ALERTA: Ciclo FOMC (W3). Dominio de TRAMPAS (31.6%). El precio suele barrer liquidez antes de la FED.",
