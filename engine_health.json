@@ -1,10 +1,10 @@
 {
   "cycle": 1,
-  "timestamp": "2026-12-22T02:46:33.064032+00:00Z",
-  "last_update_human": "2026-12-22 02:46:33 UTC",
+  "timestamp": "2026-12-22T19:45:10.373389+00:00Z",
+  "last_update_human": "2026-12-22 19:45:10 UTC",
   "next_update_in_min": 15,
   "engine_state": "DEGRADED",
-  "total_time_sec": 7.9,
+  "total_time_sec": 8.4,
   "agents_ok": 23,
   "agents_failed": 1,
   "details": {
@@ -22,13 +22,13 @@
     },
     "Agent 1 · Data Collector": {
       "status": "✅ OK",
-      "time": 1.7
+      "time": 2.1
     },
-    "Agent 8 · Morgan Psychologist": {
+    "Agent 9 · Silver Bullet": {
       "status": "✅ OK",
       "time": 0.0
     },
-    "Agent 9 · Silver Bullet": {
+    "Agent 8 · Morgan Psychologist": {
       "status": "✅ OK",
       "time": 0.0
     },
@@ -55,11 +55,15 @@
     },
     "Source · News Live": {
       "status": "✅ OK",
-      "time": 0.5
+      "time": 0.9
     },
     "Source · Reddit Sentiment": {
       "status": "✅ OK",
-      "time": 4.1
+      "time": 4.3
+    },
+    "Agent 14 · Order Flow Expert": {
+      "status": "✅ OK",
+      "time": 0.0
     },
     "Agent 13 · Research Scout": {
       "status": "✅ OK",
@@ -69,21 +73,17 @@
       "status": "✅ OK",
       "time": 0.0
     },
-    "Agent 14 · Order Flow Expert": {
-      "status": "✅ OK",
-      "time": 0.0
-    },
     "Agent 15 · Journal Writer": {
       "status": "✅ OK",
       "time": 0.0
     },
     "Agent 12 · Backtest Engine": {
       "status": "✅ OK",
-      "time": 1.1
+      "time": 0.4
     },
     "Agent 10 · Learning Engine": {
       "status": "✅ OK",
-      "time": 2.0
+      "time": 1.8
     },
     "Agent 16 · Outcome Tracker": {
       "status": "✅ OK",
