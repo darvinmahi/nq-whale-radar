@@ -501,11 +501,11 @@
       "day": "Lunes",
       "direction": "BEARISH",
       "ny_open": 28264.0,
-      "ny_close": 28178.25,
+      "ny_close": 28179.0,
       "ny_high": 28332.5,
       "ny_low": 27972.5,
       "ny_range": 360.0,
-      "ny_move": -85.75,
+      "ny_move": -85.0,
       "poc": 28251.25,
       "vah": 28313.75,
       "val": 28163.75,
@@ -518,5 +518,5 @@
     "NEUTRAL": 0
   },
   "total_mondays": 34,
-  "updated_at": "2026-12-21T16:22:14 ET"
+  "updated_at": "2026-12-21T21:46:33 ET"
 }
