@@ -1,6 +1,6 @@
 {
   "agent": 4,
-  "timestamp": "2026-12-23T19:23:55.578667Z",
+  "timestamp": "2026-12-23T23:47:16.714407Z",
   "verdict": "⚪ NEUTRAL (51/100) — Sin sesgo claro — operar el rango o esperar catalizador.",
   "global_score": 51,
   "global_label": "NEUTRAL",
@@ -8,7 +8,7 @@
   "layers": {
     "positioning": 50,
     "macro": 50.0,
-    "liquidity": 58.0,
+    "liquidity": 67.0,
     "timing": 56.0,
     "algorithmic": 20.0,
     "order_flow": 50

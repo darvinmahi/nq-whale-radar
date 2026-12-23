@@ -1,19 +1,19 @@
 {
   "agent": 3,
   "name": "Volatility Analyst",
-  "timestamp": "2026-12-23T19:23:49.548121Z",
-  "vix_value": 23.72,
+  "timestamp": "2026-12-23T23:47:10.231752Z",
+  "vix_value": 21.44,
   "vix_status": "NORMAL",
   "raw_inputs": {
-    "VXN": 23.72,
+    "VXN": 21.44,
     "GEX_B": 2.3,
     "DIX": null
   },
   "vxn_analysis": {
     "level": "NORMAL",
-    "signal": "NEUTRAL",
-    "score": 50,
-    "description": "VXN 23.72 — Volatilidad normal.",
+    "signal": "BULLISH",
+    "score": 65,
+    "description": "VXN 21.44 — Volatilidad normal.",
     "risk": "Monitorear si sube sobre 25"
   },
   "gex_analysis": {
@@ -24,5 +24,5 @@
     "impact": "Movimientos suaves. Dealers frenan volatilidad."
   },
   "signal": "BULLISH",
-  "score": 57
+  "score": 67
 }
