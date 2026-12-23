@@ -1,11 +1,11 @@
 {
     "agent": 9,
     "name": "Silver Bullet Tracker",
-    "timestamp": "2026-12-23T00:03:08.074271+00:00Z",
-    "ny_time": "19:03",
-    "status": "INACTIVO",
-    "active_window": "London SB (mañana)",
+    "timestamp": "2026-12-23T19:23:51.318967+00:00Z",
+    "ny_time": "14:23",
+    "status": "ACTIVE",
+    "active_window": "NY PM SB",
     "macro_confluence": "NEUTRAL-BEARISH",
-    "action": "ESPERAR VENTANA",
-    "countdown": "Próxima sesión en 7h 57m"
+    "action": "BUSCAR FVG PARA ENTRADA",
+    "countdown": "37 min restantes"
 }

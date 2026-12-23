@@ -1,11 +1,13 @@
 {
     "agent": 11,
-    "timestamp": "2026-12-23T00:03:14.393777+00:00Z",
-    "active_protocols": [],
+    "timestamp": "2026-12-23T19:23:58.172257+00:00Z",
+    "active_protocols": [
+        "SILVER_BULLET_SNIPER"
+    ],
     "details": {
         "swing": {
             "active": false,
-            "confidence": 47,
+            "confidence": 51,
             "desc": "Confluencia de COT Alcista y Bias Ponderado positivo. Las instituciones están acumulando."
         },
         "ict": {
@@ -18,10 +20,10 @@
             "desc": "Miedo extremo detectado. Buscando capitulación para entrada contrarian apoyada por DIX."
         },
         "intraday": {
-            "active": false,
-            "window": "London SB (mañana)",
-            "action": "ESPERAR VENTANA"
+            "active": true,
+            "window": "NY PM SB",
+            "action": "BUSCAR FVG PARA ENTRADA"
         }
     },
-    "master_recommendation": "🟡 NEUTRAL-BEARISH (47/100) — Ligera inclinación bajista — preferir coberturas."
+    "master_recommendation": "⚪ NEUTRAL (51/100) — Sin sesgo claro — operar el rango o esperar catalizador."
 }
