@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-12-24T19:19:14.437746",
+    "timestamp": "2026-12-24T23:39:08.060498",
     "status": "HEALTHY",
     "alerts": [],
     "integrity_check": {
@@ -13,7 +13,7 @@
         },
         "agent_live_data.js": {
             "exists": true,
-            "size": 11041
+            "size": 10952
         },
         "agent1_data.json": {
             "exists": true,
