@@ -1,7 +1,7 @@
 {
   "agent": 1,
   "name": "Data Collector",
-  "timestamp": "2027-01-01T01:29:02.048292+00:00Z",
+  "timestamp": "2027-01-01T20:37:08.667182+00:00Z",
   "price": 28067.25,
   "volume": null,
   "yahoo": {
@@ -21,8 +21,8 @@
       "stale": true
     },
     "DXY": {
-      "price": 107.45,
-      "change_pct": 0.42,
+      "price": 107.44,
+      "change_pct": 0.41,
       "stale": false
     }
   },

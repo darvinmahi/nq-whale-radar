@@ -1,13 +1,13 @@
 {
   "agent": 15,
   "name": "Journal Writer",
-  "generated_at": "2027-01-01T01:29:06.283467+00:00Z",
+  "generated_at": "2027-01-01T20:37:13.211469+00:00Z",
   "entries": [
     {
       "date": "2027-01-01",
       "display_date": "January 1, 2027",
       "weekday": "Friday",
-      "generated_at": "2027-01-01T01:29:06.283282+00:00Z",
+      "generated_at": "2027-01-01T20:37:13.211158+00:00Z",
       "nq_price": 28067.25,
       "nq_change_pct": -0.42,
       "bias_score": 48,
@@ -15,8 +15,8 @@
       "cot_signal": "NEUTRAL-BAJISTA",
       "cot_net": 36037,
       "vxn": 30.04,
-      "session_tag": "Asia / Off-Hours",
-      "tag_color": "#64748b",
+      "session_tag": "NY PM",
+      "tag_color": "#7c3aed",
       "key_observations": [
         "NQ futures cotizando en 28,067 (▼ 0.42% en el día).",
         "COT: posición neta de large non-commercials = +36,037. Señal: NEUTRAL-BAJISTA.",

@@ -1,11 +1,11 @@
 {
   "agent": 3,
   "name": "Volatility Analyst",
-  "timestamp": "2027-01-01T01:28:58.743367Z",
-  "vix_value": 23.87,
+  "timestamp": "2027-01-01T20:37:05.212536Z",
+  "vix_value": 23.6,
   "vix_status": "NORMAL",
   "raw_inputs": {
-    "VXN": 23.87,
+    "VXN": 23.6,
     "GEX_B": 2.3,
     "DIX": null
   },
@@ -13,7 +13,7 @@
     "level": "NORMAL",
     "signal": "NEUTRAL",
     "score": 50,
-    "description": "VXN 23.87 — Volatilidad normal.",
+    "description": "VXN 23.60 — Volatilidad normal.",
     "risk": "Monitorear si sube sobre 25"
   },
   "gex_analysis": {
